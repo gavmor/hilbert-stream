@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Live HN Hilbert Stream</title>
+  </head>
+  <body class="text-slate-100 h-screen w-screen flex flex-col overflow-hidden font-sans select-none">
+    <!-- Header & Controls -->
+    <header class="bg-slate-900 border-b border-slate-800 z-20 flex-shrink-0 shadow-lg relative">
+      <div class="px-4 py-3 flex justify-between items-center w-full gap-4 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center space-x-3 w-full sm:w-auto">
+          <div class="bg-[#ff6600] text-white font-bold w-6 h-6 flex items-center justify-center rounded-sm text-sm">Y</div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white truncate">
+            HN Stream
+          </h1>
+          <div class="bg-slate-800 border border-slate-700 px-2 py-1 rounded-md flex items-center space-x-2" title="Items in Visualization / Max Capacity">
+            <div id="status-indicator" class="w-2 h-2 rounded-full bg-emerald-500 streaming-active"></div>
+            <span id="stream-counter" class="text-xs font-mono text-slate-300">0 / 1024</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+          <label for="dim-select" class="text-sm font-medium text-slate-400 whitespace-nowrap">Sort by:</label>
+          <select id="dim-select" class="bg-slate-800 text-slate-100 rounded-lg px-3 py-1.5 border border-slate-700 outline-none focus:ring-2 focus:ring-[#ff6600] appearance-none cursor-pointer w-full sm:w-auto transition-colors hover:bg-slate-700">
+            <option value="recency">Recency (Old to New)</option>
+            <option value="length">Length (Short to Long)</option>
+            <option value="sentiment">Sentiment (Negative to Positive)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="w-full h-1.5 color-legend relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent w-1/4 animate-[slide_3s_ease-in-out_infinite]"></div>
+      </div>
+      <div class="flex justify-between items-center text-[10px] uppercase font-bold tracking-wider px-4 py-1 bg-slate-900/90 text-slate-400 w-full transition-all">
+        <span id="legend-min">Min Value</span>
+        <span id="status-text" class="text-slate-500 hidden sm:inline-block animate-pulse">Connecting to feed...</span>
+        <span id="legend-max">Max Value</span>
+      </div>
+    </header>
+
+    <!-- Full Bleed Canvas Area -->
+    <main id="canvas-container" class="flex-1 relative cursor-crosshair touch-none w-full">
+      <canvas id="hilbert-canvas" class="absolute inset-0 block"></canvas>
+
+      <!-- Tooltip/Detail Card Overlay -->
+      <div id="detail-card" class="absolute bottom-6 left-1/2 w-[92%] max-w-sm bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-2xl p-4 shadow-2xl z-30 card-transition card-hidden">
+        <div class="flex justify-between items-start mb-2">
+          <div class="flex-1 pr-2">
+            <div class="text-xs text-slate-400 mb-1 flex items-center space-x-1">
+              <span id="card-author" class="font-semibold text-slate-200"></span>
+              <span>on</span>
+              <span id="card-story" class="text-[#ff6600] truncate max-w-[150px] inline-block align-bottom"></span>
+            </div>
+          </div>
+          <div id="card-sentiment-emoji" class="text-xl bg-slate-800 rounded-full h-8 w-8 flex items-center justify-center flex-shrink-0 shadow-inner">
+            😐
+          </div>
+        </div>
+
+        <p id="card-snippet" class="text-sm text-slate-300 italic line-clamp-3 mb-3 border-l-2 border-slate-700 pl-2"></p>
+
+        <div class="grid grid-cols-3 gap-2 mt-2 text-sm border-t border-slate-800 pt-3">
+          <div class="text-center">
+            <div class="text-slate-500 text-[9px] uppercase tracking-wider mb-0.5">Length</div>
+            <div id="card-length" class="font-semibold text-slate-200 text-xs"></div>
+          </div>
+          <div class="text-center">
+            <div class="text-slate-500 text-[9px] uppercase tracking-wider mb-0.5">Sentiment</div>
+            <div id="card-sentiment-val" class="font-semibold text-slate-200 text-xs"></div>
+          </div>
+          <div class="text-center">
+            <div class="text-slate-500 text-[9px] uppercase tracking-wider mb-0.5">Posted</div>
+            <div id="card-recency" class="font-semibold text-slate-200 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  background-color: #020617;
+}
+
+.card-transition {
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+.card-hidden {
+  opacity: 0;
+  transform: translate(-50%, 15px) scale(0.95);
+  pointer-events: none;
+}
+.card-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+}
+
+.color-legend {
+  background: linear-gradient(
+    to right,
+    hsl(240, 80%, 45%),
+    hsl(180, 80%, 45%),
+    hsl(120, 80%, 45%),
+    hsl(60, 80%, 45%),
+    hsl(0, 80%, 45%)
+  );
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.streaming-active {
+  animation: pulse-text 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
