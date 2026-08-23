@@ -2,7 +2,7 @@
 
 Live Hacker News comment stream, visualized on a [Hilbert curve](https://en.wikipedia.org/wiki/Hilbert_curve). Each new comment claims the next cell along the curve; cells are colored and re-sorted by recency, comment length, or a lightweight sentiment score, and fade in on arrival.
 
-**Live:** https://gavmor.github.io/hilbert-stream/
+**Live:** https://www.gavmor.com/hilbert-stream/
 
 ## How it works
 
